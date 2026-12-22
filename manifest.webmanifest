@@ -1,0 +1,21 @@
+{
+  "name": "ValetNoPay",
+  "short_name": "ValetNoPay",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdfb",
+  "theme_color": "#A070FF",
+  "icons": [
+    {
+      "src": "./app/public/icon-192.png?v=1b733111ba52",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./app/public/icon-512.png?v=06c70995a02d",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "scope": "./"
+}
