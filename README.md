@@ -1,12 +1,20 @@
 # ValetNoPay
 
-Find parking in Münster that stays free and legally allowed for your whole stay.
-Live public beta: https://vale-ntins-tag.github.io/valetnopay/
+ValetNoPay is a browser-based parking map beta. It helps you look for places tagged as free and see whether the recorded stay limit fits your visit. It started in Münster and now includes OpenStreetMap data from all 16 German federal states.
 
-Real places stay in "Needs checking" until all stay rules are verified. Pins
-marked as demos are fictional and only test the filters. There is no live
-vacant-space feed: a match means only that the recorded rules fit your stay.
-Check signs and temporary restrictions before parking.
+[Try the live beta](https://vale-ntins-tag.github.io/valetnopay/).
+
+## Try it in a minute
+
+Open **Tools** to see what the map labels mean, then return to **Map** and use **Set your stay (from / until)**. Look at how the map separates a recorded time limit from an unknown one.
+
+## What the map can tell you
+
+- The stay filter checks duration against recorded limits. An unknown limit does not mean unlimited parking.
+- OpenStreetMap is volunteer-maintained. Coverage varies, and some candidates have not been checked against local signs.
+- This is not a live vacancy map or a guarantee that you can park. Always check posted signs and temporary restrictions.
+
+I defined the product concept and requirements. The implementation was AI-assisted.
 
 ## Repository layout
 
@@ -27,14 +35,6 @@ npm run build          # produces app/dist/
 python3 bundle.py      # produces app/publish/index.html and app/publish/sw.js
 ```
 
-Test before publishing (needs a Chrome/Chromium binary):
-
-```sh
-node check-v3.cjs      # regression test of the current app (local publish/ build, or URL=...)
-# check.cjs, check-map.cjs, check-pinch.cjs, check-offline.cjs and the check-live-*
-# scripts belong to the pre-26-Nov Münster app and are obsolete.
-```
-
 Publish:
 
 ```sh
@@ -45,13 +45,7 @@ git push
 ```
 
 GitHub Pages deploys the root files automatically; the site updates about a
-minute after the push. Verify the live site afterwards:
-
-```sh
-node check-live.cjs        # live site behaviour and layout
-node check-live-map.cjs    # live map width and wheel zoom
-node check-live-offline.cjs # live offline behaviour
-```
+minute after the push.
 
 ## Undo a bad release
 
@@ -62,16 +56,3 @@ git log --oneline          # find the last good commit
 git revert <bad-commit>    # or: git checkout <good-commit> -- index.html sw.js
 git push
 ```
-
-## Data rules
-
-Parking rules live in `app/src/real.json`. Never invent rules: anything not
-confirmed by the named source stays out, and the place stays in
-"Needs checking". Update the `checked` date when you re-verify a place.
-
-Record positions come from the official city/Stadtwerke open-data dataset
-"ÖPNV - Park-and-Ride-Stationen" (Datenlizenz Deutschland Namensnennung 2.0):
-https://opendata.stadt-muenster.de/dataset/%C3%B6pnv-park-and-ride-stationen
-Maximum stay and transit-use requirements are not stated in the sources
-checked so far (Stadtwerke P+R page, city parking pages, this dataset), so
-records keep those rules marked as unverified.
