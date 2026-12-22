@@ -6,7 +6,7 @@ ValetNoPay is a browser-based parking map beta. It helps you look for places tag
 
 ## Try it in a minute
 
-Open **Tools** to see what the map labels mean, then return to **Map** and use **Set your stay (from / until)**. Look at how the map separates a recorded time limit from an unknown one.
+Use **English / Deutsch** at the top to switch languages. Open **Tools** to see what the map labels mean, then return to **Map** and use **Set your stay (from / until)**. Look at how the map separates a recorded time limit from an unknown one.
 
 ## What the map can tell you
 
@@ -21,25 +21,28 @@ I defined the product concept and requirements. The implementation was AI-assist
 - `index.html`, `sw.js` (repository root): the deployed website, served by
   GitHub Pages from the main branch. These are build outputs - do not edit
   them directly.
-- `app/`: the editable React + Vite source, the bundle builder and the test
-  scripts.
+- `source-v3.tar.gz`: the current React + Vite source and bundle builder.
+- `app/`: earlier prototype source and the Home Screen icon assets served by Pages.
+- `support.html`: the bilingual support page.
 
 ## Make a change and publish it
 
 Requires Node.js 20+, npm and Python 3.
 
 ```sh
-cd app
+mkdir -p /tmp/valetnopay-build
+tar -xzf source-v3.tar.gz -C /tmp/valetnopay-build
+cd /tmp/valetnopay-build/app
 npm ci
 npm run build          # produces app/dist/
 python3 bundle.py      # produces app/publish/index.html and app/publish/sw.js
 ```
 
-Publish:
+Publish from the repository root. If you changed the app source, update `source-v3.tar.gz` from the extracted source without `node_modules`, `dist` or `publish` before committing.
 
 ```sh
-cp publish/index.html ../index.html
-cp publish/sw.js ../sw.js
+cp /tmp/valetnopay-build/app/publish/index.html ./index.html
+cp /tmp/valetnopay-build/app/publish/sw.js ./sw.js
 git add -A && git commit -m 'Describe the change'
 git push
 ```

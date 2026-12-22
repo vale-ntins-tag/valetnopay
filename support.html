@@ -6,20 +6,43 @@
 <title>ValetNoPay - Report a bug or suggest something</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#fffdfb;color:#222;max-width:640px;margin:0 auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}select{font:inherit;padding:5px 8px;border-radius:8px}
 h1{color:#5b2fbf}
 a.btn{display:inline-block;background:#7c3aed;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;margin:8px 0}
 .note{background:#f3effc;border-radius:8px;padding:12px;font-size:14px}
 </style>
 </head>
 <body>
-<h1>Report a bug or suggest something</h1>
-<p>ValetNoPay is a public beta. Telling us what breaks or what you miss shapes what gets built next.</p>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfjQXwWD_fMJBePQ3tFn5_UDFawF53O40rG9lF8u57TOV3HDg/viewform?usp=publish-editor">Report a bug</a>
-<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfjQXwWD_fMJBePQ3tFn5_UDFawF53O40rG9lF8u57TOV3HDg/viewform?usp=publish-editor">Make a suggestion</a>
-<p class="note">Reports go through a short Google Form and are visible only to the
-developer - they are never posted publicly. You do not need a Google account,
-the form does not ask for your email address, and leaving a contact is
-optional.</p>
-<p><a href="./">Back to the map</a></p>
+<header><strong>ValetNoPay</strong><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select></header>
+<main>
+<h1 data-text="heading">Report a bug or suggest something</h1>
+<p data-text="intro">ValetNoPay is a public beta. Telling us what breaks or what you miss shapes what gets built next.</p>
+<a class="btn" data-text="report" href="https://docs.google.com/forms/d/e/1FAIpQLSfjQXwWD_fMJBePQ3tFn5_UDFawF53O40rG9lF8u57TOV3HDg/viewform?usp=publish-editor">Report a bug</a>
+<a class="btn" data-text="suggest" href="https://docs.google.com/forms/d/e/1FAIpQLSfjQXwWD_fMJBePQ3tFn5_UDFawF53O40rG9lF8u57TOV3HDg/viewform?usp=publish-editor">Make a suggestion</a>
+<p class="note" data-text="privacy">Reports go through a short Google Form and are visible only to the developer - they are never posted publicly. You do not need a Google account, the form does not ask for your email address, and leaving a contact is optional.</p>
+<p><a id="back" href="./" data-text="back">Back to the map</a></p>
+</main>
+<script>
+const picker=document.getElementById('language');
+const parts=[...document.querySelectorAll('[data-text]')];
+const english=Object.fromEntries(parts.map(part=>[part.dataset.text,part.textContent]));
+const german={heading:'Fehler melden oder etwas vorschlagen',intro:'ValetNoPay ist eine öffentliche Beta. Sag uns, was nicht funktioniert oder was dir fehlt. Das hilft bei der Entscheidung, was als Nächstes eingebaut wird.',report:'Fehler melden',suggest:'Vorschlag machen',privacy:'Deine Rückmeldung geht über ein kurzes Google-Formular direkt an den Entwickler. Sie ist nicht öffentlich. Du brauchst kein Google-Konto. Das Formular fragt nicht nach deiner E-Mail-Adresse, und Kontaktdaten sind freiwillig.',back:'Zurück zur Karte'};
+const key='valetnopay.lang';
+function render(lang) {
+  document.documentElement.lang=lang;
+  picker.value=lang;
+  picker.setAttribute('aria-label',lang==='de'?'Sprache':'Language');
+  const copy=lang==='de'?german:english;
+  for(const part of parts) part.textContent=copy[part.dataset.text];
+  document.title='ValetNoPay - '+copy.heading;
+  document.getElementById('back').href='./?lang='+lang;
+  try{localStorage.setItem(key,lang);}catch{}
+}
+let saved;
+try{saved=localStorage.getItem(key);}catch{}
+const requested=new URLSearchParams(location.search).get('lang');
+render(requested==='de'||requested==='en'?requested:saved==='de'?'de':'en');
+picker.addEventListener('change',()=>{const lang=picker.value==='de'?'de':'en';const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(history.state,'',url);render(lang);});
+</script>
 </body>
 </html>

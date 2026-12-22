@@ -3,7 +3,7 @@
 // Navigations are network-first: updates arrive normally online, and the
 // cached app shell is only a fallback when the network fails. Visitor data
 // lives in localStorage, which service worker updates never touch.
-const VERSION = '8c0ae90521ec';
+const VERSION = '80cc6f7e8b66';
 const CACHE = 'valetnopay-' + VERSION;
 const SHELL = './index.html';
 
@@ -27,16 +27,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
+    const support = new URL('./support.html', self.registration.scope);
+    // Keep the help page separate from the offline map; its language is chosen in the browser.
+    const page = url.pathname === support.pathname ? support.href : SHELL;
     event.respondWith(
       fetch(req)
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(SHELL, copy));
+            caches.open(CACHE).then((cache) => cache.put(page, copy));
           }
           return res;
         })
-        .catch(() => caches.match(SHELL).then((hit) => hit || Response.error()))
+        .catch(() => caches.match(page).then((hit) => hit || Response.error()))
     );
     return;
   }
