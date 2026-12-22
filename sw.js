@@ -3,7 +3,7 @@
 // Navigations are network-first: updates arrive normally online, and the
 // cached app shell is only a fallback when the network fails. Visitor data
 // lives in localStorage, which service worker updates never touch.
-const VERSION = '80cc6f7e8b66';
+const VERSION = '3808536e6280';
 const CACHE = 'valetnopay-' + VERSION;
 const SHELL = './index.html';
 
